@@ -1,4 +1,4 @@
-# Transport for Ireland GTFS REST API
+# yann
 This project implements a simple REST server and command line utility for retrieving real-time information about public transport in Ireland (at least, for services operated by Dublin Bus, Bus Éireann, and Go-Ahead Ireland).
 
 This project is inspired by [Sean Rees's GTFS Upcoming](https://github.com/seanrees/gtfs-upcoming). I started from scratch because I wanted to significantly optimise memory consumption so I could host the API on a single board computer. I found the full dataset consumed up to 10 gigabytes of RAM when using *GTFS Upcoming*, while I've managed to get it down to less than 200 megabytes after a significant rewrite. Both projects all you to reduce RAM consumption by discarding data that does not pertained to a list of specific transport stops. 
@@ -111,25 +111,25 @@ A dockerfile is provided to allow you to easily build and run the project in a D
 
 To build the docker container, change into the project directory where the `Dockerfile` is and run:
 ``` bash
-docker build --tag tfi-gtfs .
+docker build --tag yann .
 ```
 
 You can run the docker container as follows:
 
 ``` bash
-docker run -p 7341:7341 tfi-gtfs
+docker run -p 7341:7341 yann
 ```
 
 You can specify arguments as follows:
 
 ``` bash
-docker run -p 7341:7341 tfi-gtfs --help
-docker run -p 7341:7341 tfi-gtfs --api-key=abcdefghijklmnopqrstuvwxyz1234567890
+docker run -p 7341:7341 yann --help
+docker run -p 7341:7341 yann --api-key=abcdefghijklmnopqrstuvwxyz1234567890
 ```
 
 You can pass a `local_settings.py` file into the container as follows:
 ``` bash
-docker run -p 7341:7341 -v ./settings.py:/app/settings.py:ro tfi-gtfs
+docker run -p 7341:7341 -v ./settings.py:/app/settings.py:ro yann
 ```
 
 In the above examples, `7341` is the default port number used by the API server. You could map port `8000` on the host to `7341` in the container by instead specifying `-p 8000:7341`.
